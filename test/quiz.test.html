@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>quiz.js tests</title></head>
+<body>
+<pre id="output">A correr testes...</pre>
+<div id="quiz-root" style="max-width:400px"></div>
+<script src="../assets/quiz.js"></script>
+<script>
+  const results = [];
+  function assertEqual(actual, expected, label) {
+    const pass = JSON.stringify(actual) === JSON.stringify(expected);
+    results.push(`${pass ? 'PASS' : 'FAIL'} — ${label}` + (pass ? '' : ` (esperado ${JSON.stringify(expected)}, obtido ${JSON.stringify(actual)})`));
+  }
+
+  const config = {
+    campaignLabel: 'Residencial Loyola',
+    agentName: 'Cleide',
+    whatsappNumber: '5562993682797',
+    questions: [
+      { id: 'orcamento', heading: 'Qual valor você pretende investir no seu lote?', options: ['Até R$ 100 mil', 'R$ 100 mil – R$ 150 mil'] },
+      { id: 'pagamento', heading: 'Como pretende pagar?', options: ['À vista', 'Financiado'] }
+    ],
+    finalHeading: 'Entraremos em contato!',
+    ctaLabel: 'Enviar via WhatsApp'
+  };
+
+  let state = MatasQuiz.createState(config);
+  assertEqual(state.currentIndex, 0, 'createState começa no índice 0');
+  assertEqual(state.answers, [], 'createState começa sem respostas');
+  assertEqual(MatasQuiz.isComplete(state), false, 'createState não está completo');
+
+  state = MatasQuiz.answerQuestion(state, 'R$ 100 mil – R$ 150 mil');
+  assertEqual(state.currentIndex, 1, 'answerQuestion avança o índice');
+  assertEqual(state.answers, ['R$ 100 mil – R$ 150 mil'], 'answerQuestion guarda a resposta');
+  assertEqual(MatasQuiz.isComplete(state), false, 'ainda não está completo depois de 1 resposta');
+
+  state = MatasQuiz.answerQuestion(state, 'Financiado');
+  assertEqual(MatasQuiz.isComplete(state), true, 'está completo depois de todas as respostas');
+
+  const message = MatasQuiz.buildWhatsAppMessage(config, state.answers);
+  assertEqual(
+    message,
+    'Olá Cleide! Vim da campanha Residencial Loyola.\nQual valor você pretende investir no seu lote? R$ 100 mil – R$ 150 mil\nComo pretende pagar? Financiado',
+    'buildWhatsAppMessage monta a mensagem com as respostas'
+  );
+
+  const link = MatasQuiz.buildWhatsAppLink(config, state.answers);
+  assertEqual(
+    link,
+    'https://wa.me/5562993682797?text=' + encodeURIComponent(message),
+    'buildWhatsAppLink monta o URL do wa.me corretamente'
+  );
+
+  document.getElementById('output').textContent = results.join('\n');
+  const failed = results.filter(r => r.startsWith('FAIL'));
+  console.log(failed.length === 0 ? 'ALL PASS' : `${failed.length} FAILED`);
+</script>
+<script>
+  MatasQuiz.mount(document.getElementById('quiz-root'), config, {
+    onAnswer: function (id, option) { console.log('onAnswer', id, option); },
+    onComplete: function (answers) { console.log('onComplete', answers); }
+  });
+</script>
+</body>
+</html>

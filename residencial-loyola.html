@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Residencial Loyola — Matas Imóveis</title>
+  <meta name="description" content="Lotes com infraestrutura completa no Residencial Loyola, Goianira-GO. Água encanada, drenagem, terraplenagem e asfalto já entregues.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-100LZFZ232"></script>
+  <script src="assets/analytics.js"></script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1291262682907879&ev=PageView&noscript=1" /></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html"><img src="assets/img/logo.png" alt="Matas Imóveis" width="208" height="56"></a>
+      <span class="tagline">Aqui você faz bons negócios!</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow">Residencial Loyola · Goianira-GO</span>
+      <h1>Seu lote com Infraestrutura completa no Residencial Loyola</h1>
+      <p class="subtitle">Água encanada, drenagem, terraplenagem e asfalto já entregues em Goianira-GO. Responda 3 perguntas rápidas e fale direto com a Cleide, da Matas Imóveis, no WhatsApp — sem enrolação.</p>
+      <a class="btn btn-primary" href="#quiz">Quero saber se cabe no meu bolso</a>
+      <span class="hint">Leva menos de 40 segundos</span>
+    </section>
+
+    <section class="why-here container">
+      <span class="eyebrow eyebrow-center">Por que aqui</span>
+      <h2>Três coisas que quem compra pergunta primeiro</h2>
+      <div class="why-grid">
+        <article class="card why-card">
+          <div class="index">01 · Infraestrutura</div>
+          <h3>Pronto pra construir</h3>
+          <p>Água encanada, drenagem, terraplenagem, asfalto e meio-fio já entregues. Rede de energia elétrica com previsão de conclusão em 2027.</p>
+        </article>
+        <article class="card why-card">
+          <div class="index">02 · Valores acessíveis</div>
+          <h3>Entrada facilitada, sem pegadinha</h3>
+          <p>Entrada parcelada em até 6x (ato + 5x) e saldo financiado direto com a construtora em até 232 parcelas, com reajuste anual só pelo IPCA.</p>
+        </article>
+        <article class="card why-card">
+          <div class="index">03 · Localização</div>
+          <h3>Goianira, bem localizado</h3>
+          <p>A poucos minutos da região metropolitana de Goiânia, com fácil acesso pela rodovia.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quiz-section container" id="quiz">
+      <div class="card" id="quiz-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="footer-year"></span> Matas Imóveis · Residencial Loyola · Goianira, Goiás · CJ 46.728</span>
+      <a href="https://wa.me/5562993682797" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script src="assets/quiz.js"></script>
+  <script>
+    var config = {
+      campaign: 'residencial-loyola',
+      campaignLabel: 'Residencial Loyola',
+      agentName: 'Cleide',
+      whatsappNumber: '5562993682797',
+      finalHeading: 'Já sabemos o que você precisa. Vamos conversar?',
+      ctaLabel: 'Continuar no WhatsApp',
+      questions: [
+        {
+          id: 'orcamento',
+          tip: '🚧 Água encanada, drenagem, terraplenagem e asfalto já entregues no Residencial Loyola.',
+          heading: 'Qual valor você pretende investir no seu lote?',
+          options: ['Até R$ 100 mil', 'R$ 100 mil – R$ 150 mil', 'R$ 150 mil – R$ 200 mil', 'Acima de R$ 200 mil']
+        },
+        {
+          id: 'pagamento',
+          tip: '💰 Entrada em até 6x (ato + 5x) e saldo em até 232 parcelas, com reajuste anual só pelo IPCA.',
+          heading: 'Como pretende pagar?',
+          options: ['À vista', 'Financiado', 'Ainda não sei']
+        },
+        {
+          id: 'necessidade',
+          tip: '📍 Localizado em Goianira-GO, a poucos minutos da região metropolitana de Goiânia.',
+          heading: 'O que você precisa?',
+          options: ['Mais informações', 'Valores acessíveis', 'Quero marcar uma visita']
+        }
+      ]
+    };
+
+    MatasQuiz.mount(document.getElementById('quiz-root'), config, {
+      onAnswer: function (questionId, answer) {
+        MatasAnalytics.trackQuizStep(config.campaign, questionId, answer);
+      },
+      onComplete: function () {
+        MatasAnalytics.trackWhatsAppClick(config.campaign);
+      }
+    });
+  </script>
+</body>
+</html>
